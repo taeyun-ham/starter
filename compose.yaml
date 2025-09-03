@@ -1,0 +1,10 @@
+services:
+  mysql:
+    image: 'mysql:latest'
+    environment:
+      - 'MYSQL_DATABASE=starter'
+      - 'MYSQL_PASSWORD=starter@1'
+      - 'MYSQL_ROOT_PASSWORD=starter@1'
+      - 'MYSQL_USER=starter'
+    ports:
+      - '3306:3306'

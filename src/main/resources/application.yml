@@ -1,0 +1,58 @@
+spring:
+  application.name: starter
+  jpa:
+    show-sql: true # System.out 으로 출력. logging.level.org.hibernate.SQL=debug 로 대체합니다.
+    hibernate:
+      # create : entity를 drop cascade 하고 다시 생성
+      # update : entity가 수정되면 수정된 내용만 반영
+      # create-drop,validate, none
+      # 하이버네이트가 자동으로 생성해주는 DDL은 신뢰성이 떨어지기 때문에
+      # 절대로! 운영DB 환경에서 그대로 사용하면 안되고, 직접 DDL을 작성하는 것을 권장
+      ddl-auto: update
+      naming:
+        implicit-strategy: org.hibernate.boot.model.naming.ImplicitNamingStrategyLegacyJpaImpl
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    properties:
+      hibernate:
+        #show-sql: true                  # System.out 으로 출력
+        format_sql: true                # 로그, 콘솔의 SQL을 좀 더 이쁘게 출력합니다.
+        highlight_sql: true             # SQL 출력을 ANSI escape codes를 사용하여 색을 부여합니다.
+        #use_sql_comments: true          # 보다 쉬운 디버깅을 위해 SQL 내부에 /* */의 주석을 추가합니다.
+    open-in-view: false # view 가 rendering 될때까지 영속성 컨텍스트를 살려둘 것인가?
+  docker:
+    compose:
+      lifecycle-management: start_only
+  datasource:
+    starter:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      jdbc-url: jdbc:mysql://${DB_URL}/starter?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+      username: ${DB_USER_NAME}
+      password: ${DB_USER_PASS}
+      pool-name: master-pool
+      minimum-idle: 3
+      maximum-pool-size: 5
+      idle-timeout: 300000
+      max-lifetime: 600000
+      initialization-mode: always
+      continue-on-error: true
+
+jwt:
+  default:
+    iss: starter.andalos.com
+    aud: starter.andalos.com
+    secret-key: ${JWT_DEFAULT_SECRET_KEY}
+    access-exp-sec: 3600
+    refresh-exp-sec: 1209600
+  admin:
+    iss: starter.andalos.com
+    aud: admin.starter.andalos.com
+    secret-key: ${JWT_DEFAULT_SECRET_KEY}
+    access-exp-sec: 3600
+    refresh-exp-sec: 1209600
+
+logging:
+  level: # 각 package 별로 로깅 레벨을 지정할 수 있다.
+    org.hibernate.orm.jdbc.bind: trace
+    org.springframework.jdbc.core: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.springframework.transaction: TRACE
